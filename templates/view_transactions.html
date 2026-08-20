@@ -1,0 +1,37 @@
+{% extends "base.html" %}
+{% block title %}Transactions{% endblock %}
+{% block content %}
+    <div class="container">
+        <div class="card">
+            <h1 class="title">📜 Transactions</h1>
+            {% if message %}
+                <p class="subtitle" style="color: red;">{{ message }}</p>
+            {% else %}
+                <table class="data-table">
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Book</th>
+                            <th>Member</th>
+                            <th>Type</th>
+                            <th>Date</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for t in transactions %}
+                        <tr>
+                            <td>{{ t[0] }}</td>
+                            <td>{{ t[1] or 'N/A' }}</td>
+                            <td>{{ t[2] or 'N/A' }}</td>
+                            <td>{{ t[3] }}</td>
+                            <td>{{ t[4] or 'N/A' }}</td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            {% endif %}
+            <a href="{{ url_for('issue_book') }}" class="btn back-btn">Issue Book</a>
+            <a href="{{ url_for('return_book') }}" class="btn back-btn" style="margin-left: 10px;">Return Book</a>
+        </div>
+    </div>
+{% endblock %}

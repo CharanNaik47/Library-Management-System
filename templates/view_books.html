@@ -1,0 +1,34 @@
+{% extends "base.html" %}
+{% block title %}Books{% endblock %}
+{% block content %}
+    <div class="container">
+        <div class="card">
+            <h1 class="title">📖 View Books</h1>
+            {% if message %}
+                <p class="subtitle" style="color: red;">{{ message }}</p>
+            {% else %}
+                <table class="data-table">
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Title</th>
+                            <th>Author</th>
+                            <th>Status</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for book in books %}
+                        <tr>
+                            <td>{{ book[0] }}</td>
+                            <td>{{ book[1] }}</td>
+                            <td>{{ book[2] or 'N/A' }}</td>
+                            <td>{{ 'Available' if book[3] else 'Issued' }}</td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            {% endif %}
+            <a href="{{ url_for('add_book') }}" class="btn back-btn">Add Book</a>
+        </div>
+    </div>
+{% endblock %}

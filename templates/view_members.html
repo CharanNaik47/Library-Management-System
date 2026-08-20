@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+{% block title %}Members{% endblock %}
+{% block content %}
+    <div class="container">
+        <div class="card">
+            <h1 class="title">👥 View Members</h1>
+            {% if message %}
+                <p class="subtitle" style="color: red;">{{ message }}</p>
+            {% else %}
+                <table class="data-table">
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Name</th>
+                            <th>Email</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for member in members %}
+                        <tr>
+                            <td>{{ member[0] }}</td>
+                            <td>{{ member[1] }}</td>
+                            <td>{{ member[2] }}</td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            {% endif %}
+            <a href="{{ url_for('add_member') }}" class="btn back-btn">Add Member</a>
+        </div>
+    </div>
+{% endblock %}

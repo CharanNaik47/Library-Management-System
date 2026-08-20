@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+
+{% block content %}
+    <h1 class="title">📚 Library Management System</h1>
+    <p class="subtitle">Choose an action:</p>
+    <div class="button-group">
+        <a href="{{ url_for('add_book') }}" class="btn">➕ Add Book</a>
+        <a href="{{ url_for('view_books') }}" class="btn">📖 View Books</a>
+        <a href="{{ url_for('add_member') }}" class="btn">👤 Add Member</a>
+        <a href="{{ url_for('view_members') }}" class="btn">👥 View Members</a>
+        <a href="{{ url_for('issue_book') }}" class="btn">📕 Issue Book</a>
+        <a href="{{ url_for('return_book') }}" class="btn">📗 Return Book</a>
+        <a href="{{ url_for('view_transactions') }}" class="btn">📜 Transactions</a>
+    </div>
+{% endblock %}
